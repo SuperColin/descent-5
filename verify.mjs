@@ -55,9 +55,9 @@ try {
     throw Error("Incorrect project. Check the server URL.");
   await page.click("[data-page=controls]");
   await page.click("#back");
-  if (combatTest) {
+  if (!combatTest) {
     await page.click("[data-page=brief]");
-    await page.click("#combat", { timeout: 60000 });
+    await page.click("#practice", { timeout: 60000 });
   } else await page.click("#start", { timeout: 60000 });
   await page.waitForTimeout(800);
   for (const i of combatTest ? [1] : [0, 1, 3, 8, 9]) {
@@ -87,6 +87,7 @@ try {
   console.log(result);
   if (
     result.won !== combatTest ||
+    (combatTest && result.hostiles !== 25) ||
     (!combatTest && (result.hostiles || result.bolts)) ||
     result.cores !== 3 ||
     result.connections !== 38

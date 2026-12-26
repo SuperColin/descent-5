@@ -87,7 +87,7 @@ $("back").onclick = () => page();
 document
   .querySelectorAll("[data-page]")
   .forEach((b) => (b.onclick = () => page(b.dataset.page)));
-let combat = false,
+let combat = true,
   game,
   finished = false,
   running = false;
@@ -105,8 +105,8 @@ function pause(result) {
     ? "Fly again"
     : "Resume";
 }
-$("combat").onclick = () => {
-  combat = true;
+$("practice").onclick = () => {
+  combat = false;
   page();
   $("start").click();
 };
@@ -116,7 +116,7 @@ $("start").onclick = () => {
     return;
   }
   game ??= createGame($, play, pause, combat);
-  $("combat").hidden = true;
+  $("practice").hidden = true;
   running = true;
   startFrames();
   menu.hidden = true;

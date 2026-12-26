@@ -126,8 +126,8 @@ try {
       force: true,
       timeout: 3000,
     });
-  if (combat) await page.click("[data-page=brief]");
-  await page.click(combat ? "#combat" : "#start", { timeout: 60000 });
+  if (!combat) await page.click("[data-page=brief]");
+  await page.click(combat ? "#start" : "#practice", { timeout: 60000 });
   await page.waitForFunction(() => window.probe?.ready());
   const meta = await page.evaluate(() => ({
     device: probe.device,

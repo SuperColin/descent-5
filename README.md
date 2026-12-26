@@ -6,13 +6,13 @@ For offline play, run `npm run bundle` after installing dependencies and open **
 
 ## Free Flight
 
-Choose Free Flight on the title screen to explore without enemy spawns or attacks. The exploration counter tracks distinct rooms, and guidance points to unvisited rooms. You can keep flying after exploring all 14. Weapons still open vents and debris.
+Choose Mission Brief → Free Flight on the title screen to explore without enemy spawns or attacks. The exploration counter tracks distinct rooms, and guidance points to unvisited rooms. You can keep flying after exploring all 14. Weapons still open vents and debris.
 
 The top-right map stays north-up as you roll. The white arrow marks your position and heading. Cyan highlights the current room, arrows beside rooms show vertical shafts, and orange marks blocked passages. Fly through a shaft to switch decks. Press M to hide or show the map.
 
 ## The Silent Mine
 
-Combat is optional. From the initial title screen choose Mission Brief → Start combat mission. Reloading the game returns you to the title screen and resets the current flight.
+Choose Start Mission or press Enter for combat. Dock 05 is safe. Fly straight ahead to encounter the first two drones in the Refinery. Reloading the game returns you to the title screen and resets the current flight.
 
 Destroy the orange relays at Deep Bore, Research Lab and Crater Outpost. Then reach Orbital Array and defeat the Warden. The amber diamond guides you toward the next exit or target. If it moves to the edge, turn in that direction. Shoot vent slats and rockfalls to clear a path. Explore unmarked side tunnels for shield cells. Each relay restores full shields.
 
@@ -52,7 +52,7 @@ Push to `main` to deploy the site through GitHub Pages. The workflow builds with
 
 Use Node 24 and run `npm ci`, then `npm run dev`. Open the URL Vite reports. Use `npm run bundle` to regenerate both the site in dist and the offline HTML.
 
-For browser tests install Chromium with `npx playwright install chromium`, or set BROWSER to a Chromium executable. Run `node test.mjs` for the standalone file. Run `URL=http://localhost:5175 node verify.mjs` using the actual Vite URL to check Free Flight, the deck map and collision paths. Append `--combat` to test the optional mission. The latter instruments the development page only and positions the ship at individual test points.
+For browser tests install Chromium with `npx playwright install chromium`, or set BROWSER to a Chromium executable. Run `node test.mjs` for the standalone file. Run `URL=http://localhost:5175 node verify.mjs` using the actual Vite URL to check Free Flight, the deck map and collision paths. Append `--combat` to test the default combat mission. The latter instruments the development page only and positions the ship at individual test points.
 
 The title artwork was generated with ImageGen. Sound supplied the industrial ambience, cannon and explosion recordings, converted to MP3 for playback. The hull, machinery, terrain and lighting are modeled in Three.js. ImageGen supplied the steel panel texture. Nearby explosions push the ship away from the blast. Disable **Blast shake** in Settings to keep the camera steady.
 
