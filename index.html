@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Descent 5</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="hud" hidden>
+      <div id="location"></div>
+      <div id="metrics" hidden></div>
+      <div id="goal"></div>
+      <canvas id="minimap" role="img" aria-label="Current deck map"></canvas>
+      <div id="guide"></div>
+      <div id="boss" hidden></div>
+      <div id="aim">•</div>
+      <div id="notice"></div>
+      <div id="shield"></div>
+      <div id="gun"></div>
+      <div id="damage"></div>
+    </div>
+    <main>
+      <header>
+        <div class="mark">
+          <svg width="44" height="32" viewBox="0 0 50 36" fill="currentColor">
+            <path d="M0 2h50l-6 7H6zm8 10h34l-6 7H14zm9 10h16l-8 11z" />
+          </svg>
+          PTMC
+        </div>
+        <div class="tools">
+          <button id="sound" aria-label="Toggle sound"></button
+          ><button id="fullscreen" aria-label="Toggle fullscreen">
+            <i data-lucide="maximize"></i>
+          </button>
+        </div>
+      </header>
+      <section id="menu">
+        <h1 aria-label="Descent 5">
+          <svg viewBox="0 0 672 104" role="img" aria-label="Descent 5">
+            <defs>
+              <linearGradient id="metal" x2="0" y2="1">
+                <stop stop-color="white" />
+                <stop offset=".56" stop-color="#e6ebec" />
+                <stop offset="1" stop-color="#a3adb1" />
+              </linearGradient>
+              <filter id="wear">
+                <feTurbulence
+                  baseFrequency=".38"
+                  numOctaves="3"
+                  stitchTiles="stitch"
+                />
+                <feColorMatrix
+                  values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -3"
+                />
+                <feComposite in2="SourceGraphic" operator="in" />
+                <feBlend in2="SourceGraphic" mode="multiply" />
+              </filter>
+            </defs>
+            <g
+              transform="translate(20 6) skewX(-12)"
+              fill="url(#metal)"
+              fill-rule="evenodd"
+              filter="url(#wear)"
+            >
+              <path
+                d="M0 0H65L81 16V74L65 90H0ZM25 21V69H56V21Z M88 0H158V21H113V35H152V54H113V69H158V90H88Z M240 0V21H190V34H226L240 48V76L226 90H165V69H215V56H179L165 42V14L179 0Z M326 0V21H272V69H326V90H263L247 74V16L263 0Z M333 0H403V21H358V35H397V54H358V69H403V90H333Z M410 0H436L468 49V0H492V90H466L434 41V90H410Z M499 0H574L565 21H547V90H522V21H499Z"
+              />
+              <path
+                fill="#ff591f"
+                d="M584 0H663V21H608V34H649L663 48V75L648 90H575V69H637V55H580Z"
+                transform="translate(90) scale(.84 1)"
+              />
+            </g>
+          </svg>
+        </h1>
+        <div id="status"></div>
+        <nav>
+          <button id="start">
+            <i data-lucide="chevrons-right"></i><span>Free flight</span
+            ><i data-lucide="corner-down-left"></i>
+          </button>
+          <button data-page="brief">
+            <i data-lucide="file-text"></i>Mission brief
+          </button>
+          <button data-page="controls">
+            <i data-lucide="gamepad-2"></i>Controls
+          </button>
+          <button data-page="options">
+            <i data-lucide="settings"></i>Settings
+          </button>
+        </nav>
+      </section>
+      <section id="panel" hidden>
+        <button id="back"><i data-lucide="arrow-left"></i> Back</button>
+        <article id="brief">
+          <h2>Mission brief</h2>
+          <p>
+            <b>Free flight</b> lets you explore all four decks without enemies.
+            Follow the white ship marker on the map. Shoot orange-marked
+            barriers to open new routes.
+          </p>
+          <b>01 &nbsp; / &nbsp; THE SILENT MINE</b>
+          <p>
+            PTMC sealed the Khepri complex after an alien virus took over its
+            machines. Red Acropolis intercepted the shutdown order. There are
+            still people in the detention block.
+          </p>
+          <p>
+            Destroy the three orange relay cores powering the lockdown. Then
+            take out the Warden in the orbital array before it transmits the
+            virus to Earth Defense.
+          </p>
+          <p>
+            Follow the amber marker. Shoot through vents and loose rock to
+            uncover transit shafts. Green cells restore shields.
+          </p>
+          <button id="combat">Start combat mission</button>
+        </article>
+        <article id="controls">
+          <h2>Controls</h2>
+          <div class="inputTabs">
+            <button data-input="keyboard">Keyboard &amp; mouse</button
+            ><button data-input="devices">Joystick &amp; gamepad</button>
+          </div>
+          <div id="keyboard">
+            <div class="bar">
+              <select id="layout" aria-label="Keyboard preset">
+                <option value="classic">Classic · WASD</option>
+                <option value="flight">Flight · A / Z</option></select
+              ><button id="resetKeys">Reset keys</button>
+            </div>
+            <p>
+              Pick a slot and press a key or mouse button to reassign it. Delete
+              clears it. Esc cancels or pauses. Mouse movement aims.
+            </p>
+            <div id="keys"></div>
+          </div>
+          <div id="devices" hidden></div>
+        </article>
+        <article id="options">
+          <h2>Settings</h2>
+          <label
+            >Graphics<select id="quality">
+              <option value="fast">Performance</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="high">High</option>
+            </select></label
+          >
+          <label
+            >Frame limit<select id="limit">
+              <option value="0">Display rate</option>
+              <option value="60">60 FPS</option>
+              <option value="30">30 FPS</option>
+            </select></label
+          >
+          <label
+            ><span>Show FPS<span id="fpsShortcut"> (F3)</span></span
+            ><input id="fps" type="checkbox"
+          /></label>
+          <label
+            >Mouse sensitivity<input
+              id="sense"
+              type="range"
+              min=".25"
+              max="3"
+              step=".05"
+              value="1" /></label
+          ><label>Invert pitch<input id="invert" type="checkbox" /></label
+          ><label
+            >Route guidance<input id="route" type="checkbox" checked /></label
+          ><label
+            ><span>Chase view<span id="chaseShortcut"> (V)</span></span
+            ><input id="chase" type="checkbox" checked /></label
+          ><label>Blast shake<input id="shake" type="checkbox" checked /></label
+          ><label
+            >Glow intensity<input
+              id="bloom"
+              type="range"
+              min="0"
+              max="1"
+              step=".05"
+              value=".65" /></label
+          ><label
+            >Volume<input
+              id="volume"
+              type="range"
+              min="0"
+              max="1"
+              step=".05"
+              value=".65"
+          /></label>
+        </article>
+      </section>
+      <footer>
+        <div><em></em> Systems online</div>
+        <div class="build">V 1.0.5 <s></s></div>
+      </footer>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
