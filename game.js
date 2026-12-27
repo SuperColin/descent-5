@@ -83,13 +83,14 @@ export function createGame($, play, end, combat = false) {
   let quality;
   function resize() {
     quality = $("quality").value;
-    const budget = quality === "fast" ? 1152000 : 2080000;
+    const budget =
+      quality === "lite" ? 518400 : quality === "fast" ? 1152000 : 2080000;
     const ratio =
       quality === "high"
         ? Math.min(1.6, devicePixelRatio)
         : Math.min(
             devicePixelRatio,
-            quality === "fast" ? 1 : 1.3,
+            quality === "balanced" ? 1.3 : 1,
             Math.sqrt(budget / (innerWidth * innerHeight)),
           );
     renderer.setDrawingBufferSize(innerWidth, innerHeight, ratio);
@@ -872,6 +873,7 @@ export function createGame($, play, end, combat = false) {
     const e = free.pop() ?? { m: new T.Object3D(), delta: v() };
     e.color = material(color).color;
     e.life = life;
+    e.presented = false;
     e.fragment = false;
     sparks.push(e);
     return e;
@@ -1072,6 +1074,13 @@ export function createGame($, play, end, combat = false) {
       for (const o of dynamicCasters) o.castShadow = liveShadows;
       for (const r of rooms) r.shadowDirty = true;
     }
+    if (dt > 0.05) {
+      dt *= 0.5;
+      step(dt, k, true);
+    }
+    step(dt, k, false);
+  }
+  function step(dt, k, intermediate) {
     time += dt;
     fire -= dt;
     heavyCooldown -= dt;
@@ -1103,7 +1112,8 @@ export function createGame($, play, end, combat = false) {
           say("All 14 rooms explored");
       }
     }
-    if (!$("minimap").hidden) map(pos, dir, area.room, gateRevision);
+    if (!intermediate && !$("minimap").hidden)
+      map(pos, dir, area.room, gateRevision);
 
     camera.position.copy(pos);
     camera.quaternion.copy(q);
@@ -1223,7 +1233,8 @@ export function createGame($, play, end, combat = false) {
     for (let list of [bolts, sparks])
       for (let i = list.length - 1; i >= 0; i--) {
         let b = list[i];
-        b.life -= dt;
+        // A laser can be shorter than a display frame on a slow GPU.
+        if (list === bolts || b.fragment || b.presented) b.life -= dt;
         b.m.position.addScaledVector(b.delta, dt);
         if (list === sparks && b.fragment) {
           b.delta.multiplyScalar(Math.exp(-dt * 2.4));
@@ -1249,8 +1260,9 @@ export function createGame($, play, end, combat = false) {
       }
     effects.visible = sparks.length !== 0;
     effects.count = sparks.length;
-    if (effects.visible) {
+    if (!intermediate && effects.visible) {
       for (let i = 0; i < sparks.length; i++) {
+        sparks[i].presented = true;
         const { m, color } = sparks[i];
         m.updateMatrix();
         effects.setMatrixAt(i, m.matrix);
@@ -1274,6 +1286,7 @@ export function createGame($, play, end, combat = false) {
       .add(v(1.6, 2, 0).applyQuaternion(q));
     lamp.intensity = inspect ? 9 : 12;
     blasts.update(dt, camera, pos, dir, $("shake").checked);
+    if (intermediate) return;
     const zones = surroundings(rooms, area.room, pos);
     let skyWeight = 0,
       terrainWeight = 0;

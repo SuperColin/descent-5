@@ -38,6 +38,17 @@ for (const key of settings) {
     if (key === "volume") ambience.volume = prefs.mute ? 0 : +input.value;
   };
 }
+// The share link is a session override. Keep the player's saved preset.
+if (new URLSearchParams(location.search).get("quality") === "lite") {
+  $("quality").value = "lite";
+  $("fps").checked = true;
+}
+function syncGlow() {
+  $("bloom").disabled = $("quality").value === "lite";
+  $("bloom").closest("label").hidden = $("bloom").disabled;
+}
+$("quality").addEventListener("input", syncGlow);
+syncGlow();
 const ambience = new Audio("./amb.mp3");
 ambience.loop = true;
 const sounds = { gun: new Audio("./gun.mp3"), boom: new Audio("./boom.mp3") };
@@ -208,7 +219,8 @@ function frame(now) {
   last = now;
   const keys = inputs.poll();
   if (!running) return;
-  game.tick(Math.min(0.05, dt), keys);
+  // At 10–20 FPS keep simulation steps collision-safe and present only once.
+  game.tick(Math.min(0.1, dt), keys);
   const stats = $("metrics");
   if (stats.hidden === $("fps").checked) stats.hidden = !$("fps").checked;
   frames++;

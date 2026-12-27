@@ -60,7 +60,7 @@ const out = await build({
           const changed = source
             .replace(
               "function tick(dt, k) {",
-              "function tick(dt, k, draw=true) {",
+              "let draw=true; function tick(dt, k, present=true) { draw=present;",
             )
             .replace("render(zones, time,", "if(draw)render(zones, time,")
             .replace(

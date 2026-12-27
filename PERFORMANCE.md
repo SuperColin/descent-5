@@ -2,7 +2,7 @@
 
 ## Choosing settings
 
-Balanced is the new default. Start with that preset, press F3 to see FPS and average frame time, and fly from the dock through the refinery. Try Performance if turns feel uneven. Choose High if the display rate is already steady and you want sharper detail and live shadows. Use the frame limit to trade peak frame rate for lower power use.
+For older hardware, [open Lite with the FPS counter](https://supercolin.github.io/descent-5/?quality=lite) or select Lite in Settings. The link overrides quality and FPS for that launch only. Balanced is the normal default. Start with that preset, press F3 to see FPS and average frame time, and fly from the dock through the refinery. Try Performance if turns feel uneven. Choose High if the display rate is already steady and you want sharper detail and live shadows. Use the frame limit to trade peak frame rate for lower power use.
 
 The graphics controls are available both at launch and while paused. They preserve the current flight. The map and text remain at browser resolution in all presets.
 
@@ -11,8 +11,15 @@ The graphics controls are available both at launch and while paused. They preser
 | High | Up to 1.6× CSS size, as before | Live, including moving ships | Half width and height |
 | Balanced | Up to 1.3× and 2.08 million pixels | Cached architecture and barriers | Half width and height |
 | Performance | Up to 1× and 1.152 million pixels | Cached architecture and barriers | Quarter width and height |
+| Lite | Up to 1× and 518,400 pixels | Off | Distance fog only |
 
-Cached shadows update when the light moves to another chamber or a barrier is destroyed. Moving machines and the ship receive shadows but do not cast them in these two modes. All modes retain four-sample antialiasing on the HDR scene, normal maps, material AO, filmic color, full-resolution glow extraction and the same depth-based fog model. A lower limit can soften fine detail. The Performance fog buffer can produce less precise edges around foreground objects.
+Cached shadows update when the light moves to another chamber or a barrier is destroyed. Moving machines and the ship receive shadows but do not cast them in these two modes. High, Balanced and Performance retain four-sample antialiasing on the HDR scene, normal maps, material AO, filmic color, full-resolution glow extraction and the same depth-based fog model. A lower limit can soften fine detail. The Performance fog buffer can produce less precise edges around foreground objects.
+
+### Lite performance check
+
+Lite draws directly to the canvas, skipping multisampled HDR, shadows and post-processing. It keeps normal maps, material AO, sector lighting, particles and ACES tone mapping. The tradeoffs are softer detail, more visible jagged edges and no bloom. The game now splits frames of 50–100 ms into two simulation steps with one render. Longer stalls still count as at most 100 ms.
+
+A separate run of the five-scene benchmark below with 48 frames per batch on the Apple M5 Pro averaged 2.22 ms for Lite, 7.80 ms for Performance and 14.26 ms for Balanced. Conditions varied from the earlier measurements. Compare presets within the same run only. The results do not measure FPS on older devices. Run `node lite-test.mjs` with the dev server at port 5175 to test simulated 15 FPS and graphics switching.
 
 ## Measurements
 

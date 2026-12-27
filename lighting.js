@@ -216,7 +216,13 @@ export function lighting(scene, camera, renderer) {
     renderer.setRenderTarget(output);
     renderer.render(quad, screen);
   }
+  let previousQuality;
   return (zones, time, glowStrength, quality) => {
+    const lite = quality === "lite";
+    if (quality !== previousQuality) {
+      renderer.shadowMap.enabled = !lite;
+      previousQuality = quality;
+    }
     uniforms.glowStrength.value = glowStrength;
     for (let i = 0; i < 2; i++) {
       const { room, weight } = zones[i] ?? { room: zones[0].room, weight: 0 };
@@ -225,6 +231,7 @@ export function lighting(scene, camera, renderer) {
       spot.target.position.set(-5, -9, 0).add(room.p);
       spot.intensity = 3200 * weight;
       if (
+        !lite &&
         weight > 0 &&
         (quality === "high" || spot.userData.room !== room || room.shadowDirty)
       ) {
@@ -246,6 +253,17 @@ export function lighting(scene, camera, renderer) {
       uniforms.fogTint.value[i].copy(
         [1, 2, 3, 13].includes(room.id) ? warm : cold,
       );
+    }
+    if (lite) {
+      // A single canvas pass avoids multisampled HDR and all post-processing.
+      // Keep material occlusion, sector light fades and inexpensive depth fog.
+      scene.fog.density +=
+        0.45 *
+        (uniforms.atmosphere.value[0].x * uniforms.atmosphere.value[0].z +
+          uniforms.atmosphere.value[1].x * uniforms.atmosphere.value[1].z);
+      renderer.setRenderTarget(null);
+      renderer.render(scene, camera);
+      return;
     }
     uniforms.clock.value = time;
     renderer.getDrawingBufferSize(size);
