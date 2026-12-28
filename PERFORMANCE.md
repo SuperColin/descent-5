@@ -2,7 +2,7 @@
 
 ## Choosing settings
 
-For older hardware, [open Lite with the FPS counter](https://supercolin.github.io/descent-5/?quality=lite) or select Lite in Settings. The link overrides quality and FPS for that launch only. Balanced is the normal default. Start with that preset, press F3 to see FPS and average frame time, and fly from the dock through the refinery. Try Performance if turns feel uneven. Choose High if the display rate is already steady and you want sharper detail and live shadows. Use the frame limit to trade peak frame rate for lower power use.
+For older hardware, [open Lite with the FPS counter](https://supercolin.github.io/descent-5/?quality=lite) or select Lite in Settings. The link overrides quality and FPS for that launch only. Balanced is the normal default. Start with that preset, check the upper-left FPS and frame time readout (F3 toggles it), and fly from the dock through the refinery. Try Performance if turns feel uneven. Choose High if the display rate is already steady and you want sharper detail and live shadows. Use the frame limit to trade peak frame rate for lower power use.
 
 The graphics controls are available both at launch and while paused. They preserve the current flight. The map and text remain at browser resolution in all presets.
 

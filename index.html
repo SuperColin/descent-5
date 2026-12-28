@@ -9,7 +9,10 @@
   <body>
     <div id="hud" hidden>
       <div id="location"></div>
-      <div id="metrics" hidden></div>
+      <div id="metrics" hidden>
+        <span id="rate">— FPS</span><span id="frameTime">— ms</span
+        ><span id="syncMode"></span>
+      </div>
       <div id="goal"></div>
       <canvas id="minimap" role="img" aria-label="Current deck map"></canvas>
       <div id="guide"></div>
@@ -150,14 +153,14 @@
           >
           <label
             >Frame limit<select id="limit">
-              <option value="0">Display rate</option>
+              <option value="0">V-Sync · Display</option>
               <option value="60">60 FPS</option>
               <option value="30">30 FPS</option>
             </select></label
           >
           <label
-            ><span>Show FPS<span id="fpsShortcut"> (F3)</span></span
-            ><input id="fps" type="checkbox"
+            ><span>FPS &amp; V-Sync<span id="fpsShortcut"> (F3)</span></span
+            ><input id="fps" type="checkbox" checked
           /></label>
           <label
             >Mouse sensitivity<input

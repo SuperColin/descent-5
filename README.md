@@ -60,7 +60,7 @@ Press V to switch between cockpit and chase views. The game remembers your choic
 
 ## Rendering
 
-For older PCs, [launch Lite with the FPS counter](https://supercolin.github.io/descent-5/?quality=lite). Balanced is the default graphics preset. Try Performance for a lower GPU workload or High for live shadows and finer detail. Press F3 or use Settings to see FPS and frame time. A 30 or 60 FPS limit is available for reducing load. See [the performance report](PERFORMANCE.md) for measurements and tradeoffs.
+For older PCs, [launch Lite with the FPS counter](https://supercolin.github.io/descent-5/?quality=lite). Balanced is the default graphics preset. Try Performance for a lower GPU workload or High for live shadows and finer detail. The upper-left HUD shows FPS, average frame time and the selected pacing mode by default. V-Sync follows the browser’s animation frames. Press F3 to toggle the readout. A 30 or 60 FPS limit is available for reducing load. See [the performance report](PERFORMANCE.md) for measurements and tradeoffs.
 
 The build uses precomputed tangent-space normals and combined occlusion, roughness and metalness textures. Run `npm run bake` to regenerate those assets before bundling if the source materials change. The steel shader treats warm stains as rougher and less metallic. Relay diffusers and shield cells approximate subsurface scattering using a short optical path near the silhouette and a backlighting term. These are real-time approximations.
 

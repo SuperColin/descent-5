@@ -379,9 +379,29 @@ main {
 #metrics {
   left: 4%;
   top: calc(4% + 30px);
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font: clamp(10px, 1.1vw, 13px) "Space Mono";
+  letter-spacing: 0;
+  background: #04121dcc;
+  border-left: 2px solid #75e6ff;
+  padding: 0.36em 0.65em;
+  color: #e8faff;
+  white-space: nowrap;
+}
+#frameTime {
+  color: #adbfcb;
+}
+#syncMode {
   color: #8cecff;
-  font: 13px "Space Mono";
-  white-space: pre;
+  border-left: 1px solid #6992a6;
+  padding-left: 0.8em;
+}
+@media (max-width: 540px) {
+  #frameTime {
+    display: none;
+  }
 }
 #options select {
   font: 700 16px Rajdhani;

@@ -202,6 +202,11 @@ function schedule() {
   requestAnimationFrame(frame);
 }
 function startFrames() {
+  const limit = Number($("limit").value);
+  $("syncMode").textContent = limit ? limit + " cap" : "V-Sync";
+  $("rate").textContent = "— FPS";
+  $("frameTime").textContent = "— ms";
+  $("metrics").hidden = !$("fps").checked;
   last = deadline = windowStart = performance.now();
   frames = 0;
   schedule();
@@ -227,8 +232,8 @@ function frame(now) {
   if (now - windowStart >= 500) {
     if (!stats.hidden) {
       const ms = (now - windowStart) / frames;
-      stats.textContent =
-        Math.round(1000 / ms) + " FPS   /   " + ms.toFixed(1) + " MS";
+      $("rate").textContent = Math.round(1000 / ms) + " FPS";
+      $("frameTime").textContent = ms.toFixed(1) + " ms";
     }
     frames = 0;
     windowStart = now;

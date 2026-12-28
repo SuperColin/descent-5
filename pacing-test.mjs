@@ -43,7 +43,14 @@ try {
     const updated = await page.locator("#quality").count();
     await page.click("#start", { timeout: 45000 });
     await page.waitForTimeout(1600);
-    if (updated) await page.keyboard.press("F3");
+    if (updated) {
+      assert.ok(await page.isVisible("#metrics"));
+      assert.equal(await page.textContent("#syncMode"), "V-Sync");
+      await page.keyboard.press("F3");
+      await page.waitForSelector("#metrics", { state: "hidden" });
+      await page.keyboard.press("F3");
+      await page.waitForSelector("#metrics");
+    }
     await page.evaluate(() => (intervals.length = 0));
     const begin = await metrics();
     await page.keyboard.down("w");
@@ -73,7 +80,8 @@ try {
       await page.click("#back");
       await page.click("#start");
       await page.waitForTimeout(1800);
-      const fps = await page.textContent("#metrics");
+      assert.equal(await page.textContent("#syncMode"), "30 cap");
+      const fps = await page.textContent("#rate");
       console.log("After preset change", fps);
       assert.ok(parseInt(fps) <= 32 && parseInt(fps) > 0);
       await page.keyboard.press("p");
